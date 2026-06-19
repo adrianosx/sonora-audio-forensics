@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#090b10"/><stop offset="1" stop-color="#172010"/></linearGradient>
+    <linearGradient id="spec" x2="0" y2="1"><stop stop-color="#160a2b"/><stop offset=".55" stop-color="#d33761"/><stop offset="1" stop-color="#ffe88b"/></linearGradient>
+    <pattern id="grid" width="72" height="56" patternUnits="userSpaceOnUse"><path d="M72 0H0V56" fill="none" stroke="#fff" stroke-opacity=".08"/></pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g transform="translate(80 72)">
+    <g fill="#c8ff3d"><rect width="7" height="26" y="14" rx="3"/><rect x="15" width="7" height="54" rx="3"/><rect x="30" width="7" height="54" rx="3"/><rect x="45" y="14" width="7" height="26" rx="3"/></g>
+    <text x="76" y="28" fill="#f3f1ea" font-family="Segoe UI,sans-serif" font-size="28" font-weight="700" letter-spacing="7">SONORA</text>
+    <text x="77" y="52" fill="#88909e" font-family="Consolas,monospace" font-size="12" letter-spacing="4">AUDIO FORENSICS</text>
+  </g>
+  <text x="80" y="200" fill="#f3f1ea" font-family="Segoe UI,sans-serif" font-size="62" font-weight="650" letter-spacing="-3">See beyond the format.</text>
+  <text x="82" y="245" fill="#9da5b1" font-family="Segoe UI,sans-serif" font-size="21">Spectral evidence for cutoffs, transcodes, clipping and edits.</text>
+  <rect x="80" y="310" width="690" height="240" rx="9" fill="url(#spec)" stroke="#3a414d"/>
+  <rect x="80" y="310" width="690" height="240" rx="9" fill="url(#grid)"/>
+  <path d="M80 494 C180 430 235 525 340 453 S515 510 610 417 S700 462 770 401 V550H80Z" fill="#fff0a3" opacity=".45"/>
+  <line x1="80" y1="387" x2="770" y2="387" stroke="#fff" stroke-opacity=".72" stroke-dasharray="9 8"/>
+  <text x="789" y="392" fill="#9da5b1" font-family="Consolas,monospace" font-size="14">15.8 kHz</text>
+  <rect x="850" y="310" width="270" height="240" rx="9" fill="#0e1118" stroke="#2d3440"/>
+  <rect x="850" y="310" width="270" height="3" fill="#ff5d5d"/>
+  <circle cx="900" cy="377" r="28" fill="#281416" stroke="#ff5d5d"/>
+  <text x="894" y="386" fill="#ff5d5d" font-family="Consolas,monospace" font-size="28">!</text>
+  <text x="942" y="370" fill="#f3f1ea" font-family="Segoe UI,sans-serif" font-size="18" font-weight="650">Probable transcode</text>
+  <text x="942" y="397" fill="#8c95a2" font-family="Segoe UI,sans-serif" font-size="12">Lossy signature in FLAC</text>
+  <text x="880" y="457" fill="#68717e" font-family="Consolas,monospace" font-size="11">CONFIDENCE</text>
+  <text x="1069" y="457" fill="#e4e7eb" font-family="Consolas,monospace" font-size="12">88%</text>
+  <rect x="880" y="475" width="210" height="6" fill="#252a32"/><rect x="880" y="475" width="185" height="6" fill="#ff5d5d"/>
+  <text x="80" y="597" fill="#68717e" font-family="Consolas,monospace" font-size="13">TYPESCRIPT · WEB AUDIO · WEB WORKERS · CANVAS · LOCAL-FIRST</text>
+</svg>

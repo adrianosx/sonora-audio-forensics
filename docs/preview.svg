@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 810" role="img" aria-labelledby="title description">
+  <title id="title">Sonora Audio Forensics interface</title>
+  <desc id="description">Dark audio analysis dashboard with spectrogram and forensic findings.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b0e14"/><stop offset="1" stop-color="#121811"/></linearGradient>
+    <linearGradient id="spec" x2="0" y2="1">
+      <stop stop-color="#080914"/><stop offset=".4" stop-color="#31104d"/>
+      <stop offset=".7" stop-color="#d03c5f"/><stop offset=".9" stop-color="#ffad2f"/><stop offset="1" stop-color="#fff1b6"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="10"/></filter>
+    <pattern id="grid" width="74" height="62" patternUnits="userSpaceOnUse">
+      <path d="M74 0H0V62" fill="none" stroke="#fff" stroke-opacity=".07"/>
+    </pattern>
+  </defs>
+  <rect width="1440" height="810" rx="28" fill="url(#bg)"/>
+  <rect x="30" y="28" width="1380" height="754" rx="16" fill="#090b10" stroke="#242a35"/>
+  <g transform="translate(65 59)">
+    <g fill="#c8ff3d"><rect width="5" height="18" y="10" rx="2"/><rect x="10" width="5" height="38" rx="2"/><rect x="20" width="5" height="38" rx="2"/><rect x="30" y="10" width="5" height="18" rx="2"/></g>
+    <text x="52" y="19" fill="#f3f1ea" font-family="Segoe UI,sans-serif" font-size="18" font-weight="700" letter-spacing="4">SONORA</text>
+    <text x="52" y="36" fill="#727b89" font-family="Consolas,monospace" font-size="8" letter-spacing="2">AUDIO FORENSICS</text>
+  </g>
+  <rect x="65" y="123" width="1310" height="72" rx="7" fill="#0e1118" stroke="#242a35"/>
+  <rect x="84" y="137" width="44" height="44" rx="5" fill="#141b12" stroke="#526327"/>
+  <text x="94" y="163" fill="#c8ff3d" font-family="Consolas,monospace" font-size="10">FLAC</text>
+  <text x="149" y="149" fill="#69717e" font-family="Consolas,monospace" font-size="8" letter-spacing="2">ARQUIVO EM ANÁLISE</text>
+  <text x="149" y="174" fill="#f3f1ea" font-family="Segoe UI,sans-serif" font-size="17" font-weight="600">demo_master_24bit.flac</text>
+  <g fill="#69717e" font-family="Consolas,monospace" font-size="8" letter-spacing="1">
+    <text x="750" y="151">DURAÇÃO</text><text x="880" y="151">AMOSTRAGEM</text><text x="1030" y="151">CANAIS</text><text x="1160" y="151">TAMANHO</text>
+  </g>
+  <g fill="#d1d5db" font-family="Consolas,monospace" font-size="12">
+    <text x="750" y="174">0:18</text><text x="880" y="174">44.1 kHz</text><text x="1030" y="174">2 canais</text><text x="1160" y="174">16.7 MB</text>
+  </g>
+  <rect x="65" y="211" width="938" height="532" rx="8" fill="#0e1118" stroke="#242a35"/>
+  <text x="88" y="244" fill="#6f7785" font-family="Consolas,monospace" font-size="8" letter-spacing="2">MAPA DE FREQUÊNCIAS</text>
+  <text x="88" y="273" fill="#f3f1ea" font-family="Segoe UI,sans-serif" font-size="22" font-weight="600">Espectrograma</text>
+  <rect x="88" y="296" width="848" height="350" fill="url(#spec)" stroke="#2a303a"/>
+  <rect x="88" y="296" width="848" height="350" fill="url(#grid)"/>
+  <g opacity=".55">
+    <path d="M88 554 C210 480 282 582 400 497 S615 560 720 455 S850 508 936 442 V646 H88Z" fill="#ffbd35"/>
+    <path d="M88 599 C202 545 300 620 430 542 S620 604 770 518 S866 557 936 521 V646 H88Z" fill="#fff0b0"/>
+  </g>
+  <line x1="88" y1="392" x2="936" y2="392" stroke="#fff" stroke-dasharray="8 7" stroke-opacity=".7"/>
+  <text x="944" y="396" fill="#7d8794" font-family="Consolas,monospace" font-size="9">15.8 kHz</text>
+  <rect x="88" y="660" width="848" height="52" fill="#090c12" stroke="#202630"/>
+  <path d="M88 686 110 677 125 695 145 670 170 701 190 678 220 691 246 663 267 706 295 674 325 698 350 682 390 688 430 669 460 701 500 680 535 694 570 667 608 704 640 677 680 693 715 672 750 700 790 680 830 694 870 669 905 699 936 682" fill="none" stroke="#c8ff3d" stroke-opacity=".75"/>
+  <rect x="1019" y="211" width="356" height="218" rx="8" fill="#0e1118" stroke="#242a35"/>
+  <rect x="1019" y="211" width="356" height="2" fill="#ff5d5d"/>
+  <text x="1042" y="244" fill="#6f7785" font-family="Consolas,monospace" font-size="8" letter-spacing="2">PARECER HEURÍSTICO</text>
+  <circle cx="1070" cy="294" r="24" fill="#261516" stroke="#ff5d5d"/>
+  <text x="1066" y="301" fill="#ff5d5d" font-family="Consolas,monospace" font-size="20">!</text>
+  <text x="1110" y="286" fill="#f3f1ea" font-family="Segoe UI,sans-serif" font-size="18" font-weight="650">Provável falso lossless</text>
+  <text x="1110" y="306" fill="#8c95a2" font-family="Segoe UI,sans-serif" font-size="10">Assinatura compatível com fonte lossy.</text>
+  <text x="1042" y="355" fill="#68717e" font-family="Consolas,monospace" font-size="8" letter-spacing="1">CONFIANÇA DO PARECER</text>
+  <text x="1324" y="355" fill="#d1d5db" font-family="Consolas,monospace" font-size="9">88%</text>
+  <rect x="1042" y="367" width="310" height="4" fill="#252a32"/><rect x="1042" y="367" width="272" height="4" fill="#ff5d5d"/>
+  <rect x="1019" y="445" width="356" height="298" rx="8" fill="#0e1118" stroke="#242a35"/>
+  <text x="1042" y="478" fill="#6f7785" font-family="Consolas,monospace" font-size="8" letter-spacing="2">EVIDÊNCIAS</text>
+  <text x="1042" y="507" fill="#f3f1ea" font-family="Segoe UI,sans-serif" font-size="19" font-weight="600">O que encontramos</text>
+  <g font-family="Segoe UI,sans-serif">
+    <circle cx="1050" cy="550" r="4" fill="#ff5d5d"/><text x="1067" y="553" fill="#e6e8eb" font-size="11" font-weight="600">Queda espectral em 15.8 kHz</text>
+    <text x="1067" y="571" fill="#7e8794" font-size="9">Energia cai de forma persistente.</text>
+    <line x1="1042" y1="592" x2="1352" y2="592" stroke="#242a35"/>
+    <circle cx="1050" cy="620" r="4" fill="#ff5d5d"/><text x="1067" y="623" fill="#e6e8eb" font-size="11" font-weight="600">Container lossless, assinatura lossy</text>
+    <text x="1067" y="641" fill="#7e8794" font-size="9">Principal indício de transcode.</text>
+    <line x1="1042" y1="663" x2="1352" y2="663" stroke="#242a35"/>
+    <circle cx="1050" cy="691" r="4" fill="#c8ff3d"/><text x="1067" y="694" fill="#e6e8eb" font-size="11" font-weight="600">Sem clipping relevante</text>
+    <text x="1067" y="712" fill="#7e8794" font-size="9">Pico abaixo do limite digital.</text>
+  </g>
+  <circle cx="1250" cy="76" r="150" fill="#c8ff3d" opacity=".04" filter="url(#glow)"/>
+</svg>

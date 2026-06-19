@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090b10" />
+    <meta
+      name="description"
+      content="Analisador espectral local para investigar qualidade, transcodes e edições em arquivos de áudio."
+    />
+    <meta property="og:title" content="Sonora — Audio Forensics" />
+    <meta
+      property="og:description"
+      content="Local-first spectral analyzer for cutoffs, transcodes, clipping and possible edits."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://adrianosx.github.io/sonora-audio-forensics/preview.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>Sonora — Audio Forensics</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Sonora, início">
+          <span class="brand-mark" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+          </span>
+          <span>
+            <strong>SONORA</strong>
+            <small>AUDIO FORENSICS</small>
+          </span>
+        </a>
+
+        <div class="privacy-pill">
+          <span class="status-dot"></span>
+          100% local · nenhum upload
+        </div>
+
+        <div class="header-actions">
+          <button class="ghost-button" id="demoButton" type="button">Sinal de teste</button>
+          <button class="primary-button compact" id="openButton" type="button">
+            <span>＋</span> Abrir áudio
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero" id="dropZone">
+          <div class="hero-copy">
+            <p class="eyebrow"><span></span> LEIA O QUE O CODEC DEIXOU PARA TRÁS</p>
+            <h1>Veja além<br />do <em>formato.</em></h1>
+            <p class="hero-description">
+              Espectrograma de alta resolução e análise heurística para encontrar
+              cutoffs, transcodes lossy→lossless, clipping e possíveis edições.
+            </p>
+
+            <div class="hero-actions">
+              <button class="primary-button" id="heroOpenButton" type="button">
+                Escolher arquivo
+                <span class="arrow">↗</span>
+              </button>
+              <span class="drop-hint">ou arraste o áudio para qualquer lugar</span>
+            </div>
+
+            <p class="format-list">FLAC · WAV · MP3 · M4A · OGG · OPUS · AAC</p>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="orbital orbital-one"></div>
+            <div class="orbital orbital-two"></div>
+            <div class="spectral-card">
+              <div class="spectral-topline">
+                <span>ANÁLISE ESPECTRAL</span>
+                <span class="live"><i></i> PRONTO</span>
+              </div>
+              <canvas id="heroCanvas" width="700" height="430"></canvas>
+              <div class="spectral-axis"><span>20 kHz</span><span>10 kHz</span><span>0</span></div>
+              <div class="scan-line"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="workspace hidden" id="workspace">
+          <div class="file-strip">
+            <div class="file-icon" id="fileBadge">FLAC</div>
+            <div class="file-title">
+              <span>ARQUIVO EM ANÁLISE</span>
+              <h2 id="fileName">—</h2>
+            </div>
+            <dl class="file-facts">
+              <div><dt>DURAÇÃO</dt><dd id="durationFact">—</dd></div>
+              <div><dt>AMOSTRAGEM</dt><dd id="sampleRateFact">—</dd></div>
+              <div><dt>CANAIS</dt><dd id="channelsFact">—</dd></div>
+              <div><dt>TAMANHO</dt><dd id="sizeFact">—</dd></div>
+            </dl>
+            <button class="ghost-button" id="exportButton" type="button" disabled>Exportar laudo</button>
+            <button class="ghost-button" id="replaceButton" type="button">Trocar arquivo</button>
+          </div>
+
+          <div class="analysis-layout">
+            <section class="viewer-panel panel">
+              <div class="panel-header">
+                <div>
+                  <p class="section-kicker">MAPA DE FREQUÊNCIAS</p>
+                  <h3>Espectrograma</h3>
+                </div>
+                <div class="viewer-controls">
+                  <label>
+                    Paleta
+                    <select id="paletteSelect">
+                      <option value="ember">Ember</option>
+                      <option value="aurora">Aurora</option>
+                      <option value="ice">Ice</option>
+                      <option value="mono">Mono</option>
+                    </select>
+                  </label>
+                  <label>
+                    Piso
+                    <select id="floorSelect">
+                      <option value="-110">−110 dB</option>
+                      <option value="-100">−100 dB</option>
+                      <option value="-90" selected>−90 dB</option>
+                      <option value="-80">−80 dB</option>
+                      <option value="-70">−70 dB</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+
+              <div class="spectrogram-wrap" id="spectrogramWrap">
+                <canvas id="spectrogramCanvas"></canvas>
+                <div class="frequency-axis" id="frequencyAxis"></div>
+                <div class="cursor-readout hidden" id="cursorReadout"></div>
+              </div>
+
+              <div class="waveform-wrap">
+                <canvas id="waveformCanvas"></canvas>
+                <div class="time-axis" id="timeAxis"></div>
+              </div>
+
+              <div class="legend">
+                <span>ENERGIA</span>
+                <div class="gradient-bar" id="gradientBar"></div>
+                <span id="floorLegend">−90 dB</span>
+                <span>0 dB</span>
+              </div>
+            </section>
+
+            <aside class="report-column">
+              <section class="verdict-card panel" id="verdictCard">
+                <p class="section-kicker">PARECER HEURÍSTICO</p>
+                <div class="verdict-heading">
+                  <div class="verdict-icon" id="verdictIcon">?</div>
+                  <div>
+                    <h3 id="verdictTitle">Analisando…</h3>
+                    <p id="verdictSubtitle">Procurando assinaturas espectrais.</p>
+                  </div>
+                </div>
+                <div class="confidence">
+                  <div class="confidence-label">
+                    <span>CONFIANÇA DO PARECER</span>
+                    <strong id="confidenceValue">—</strong>
+                  </div>
+                  <div class="confidence-track"><i id="confidenceBar"></i></div>
+                </div>
+                <p class="verdict-note" id="verdictNote">
+                  O resultado combina múltiplos indícios; não substitui a origem verificável do arquivo.
+                </p>
+              </section>
+
+              <section class="metrics-panel panel">
+                <div class="panel-header small">
+                  <div>
+                    <p class="section-kicker">TELEMETRIA</p>
+                    <h3>Métricas</h3>
+                  </div>
+                </div>
+                <div class="metric-grid">
+                  <article>
+                    <span>Cutoff estimado</span>
+                    <strong id="cutoffMetric">—</strong>
+                    <small id="cutoffDetail">Limite superior útil</small>
+                  </article>
+                  <article>
+                    <span>Faixa dinâmica</span>
+                    <strong id="dynamicMetric">—</strong>
+                    <small id="dynamicDetail">Estimativa crest/RMS</small>
+                  </article>
+                  <article>
+                    <span>Clipping</span>
+                    <strong id="clippingMetric">—</strong>
+                    <small id="clippingDetail">Amostras no limite</small>
+                  </article>
+                  <article>
+                    <span>Bitrate efetivo</span>
+                    <strong id="bitrateMetric">—</strong>
+                    <small id="bitrateDetail">Container completo</small>
+                  </article>
+                </div>
+              </section>
+
+              <section class="findings-panel panel">
+                <div class="panel-header small">
+                  <div>
+                    <p class="section-kicker">EVIDÊNCIAS</p>
+                    <h3>O que encontramos</h3>
+                  </div>
+                </div>
+                <div class="findings" id="findings"></div>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <section class="method">
+          <div>
+            <p class="section-kicker">COMO INTERPRETAR</p>
+            <h2>Um detector de pistas,<br />não uma máquina da verdade.</h2>
+          </div>
+          <div class="method-grid">
+            <article>
+              <span>01</span>
+              <h3>Cutoff espectral</h3>
+              <p>Encoders lossy costumam deixar quedas horizontais persistentes em frequências típicas.</p>
+            </article>
+            <article>
+              <span>02</span>
+              <h3>Energia e dinâmica</h3>
+              <p>Clipping, crest factor e variações de RMS ajudam a revelar masterização agressiva.</p>
+            </article>
+            <article>
+              <span>03</span>
+              <h3>Descontinuidades</h3>
+              <p>Mudanças abruptas podem indicar cortes, mas também podem fazer parte da própria música.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span>SONORA / AUDIO FORENSICS</span>
+        <span>Processamento local no seu dispositivo</span>
+      </footer>
+    </div>
+
+    <div class="drop-overlay hidden" id="dropOverlay">
+      <div><span>↓</span><strong>Solte para analisar</strong><small>Seu arquivo não sai deste dispositivo</small></div>
+    </div>
+
+    <div class="loading-overlay hidden" id="loadingOverlay">
+      <div class="loader-rings"><i></i><i></i><i></i></div>
+      <strong id="loadingTitle">Decodificando áudio</strong>
+      <span id="loadingDetail">Preparando amostras…</span>
+      <div class="progress-track"><i id="progressBar"></i></div>
+    </div>
+
+    <input
+      id="fileInput"
+      type="file"
+      hidden
+      accept=".flac,.wav,.wave,.mp3,.m4a,.mp4,.aac,.ogg,.oga,.opus,audio/*"
+    />
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

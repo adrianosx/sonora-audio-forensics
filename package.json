@@ -1,0 +1,44 @@
+{
+  "name": "sonora-audio-forensics",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first audio forensic analyzer for spectral cutoffs, transcodes, clipping and discontinuities.",
+  "author": "adrianosx",
+  "homepage": "https://adrianosx.github.io/sonora-audio-forensics/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/adrianosx/sonora-audio-forensics.git"
+  },
+  "bugs": {
+    "url": "https://github.com/adrianosx/sonora-audio-forensics/issues"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "tsc -b --pretty false && vitest run"
+  },
+  "keywords": [
+    "audio",
+    "spectrogram",
+    "audio-forensics",
+    "web-audio",
+    "pwa",
+    "typescript"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.8.3",
+    "vite": "^7.0.0",
+    "vitest": "^3.2.4"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}
